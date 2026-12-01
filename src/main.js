@@ -414,6 +414,13 @@ function cardMarkup(product, index) {
               `<span class="price-option"><span class="price-values">${formatPrice(product.prices[variantIndex])}</span><span class="price-unit">${translations[language].currency}</span><span class="price-size">${variant[language]}</span></span>`,
           )
           .join("")
+      : product.prices.length > 1
+        ? product.prices
+            .map(
+              (price) =>
+                `<span class="price-option"><span class="price-values">${formatPrice(price)}</span><span class="price-unit">${translations[language].currency}</span></span>`,
+            )
+            .join("")
       : `<span class="price-values">${product.prices.map(formatPrice).join(" / ")}</span><span class="price-unit">${translations[language].currency}</span>`;
 
   return `
@@ -453,7 +460,7 @@ function cardMarkup(product, index) {
       </div>
       <div class="card-details">
         <h2>${productName(product)}</h2>
-        <p class="card-prices${product.sizes || product.variants ? " card-prices--sized" : ""}">${prices}</p>
+        <p class="card-prices${product.sizes || product.variants ? " card-prices--sized" : product.prices.length > 1 ? " card-prices--multiple" : ""}">${prices}</p>
       </div>
     </article>
   `;

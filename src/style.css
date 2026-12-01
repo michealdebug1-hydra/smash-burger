@@ -969,6 +969,22 @@ html:has(.fresh-loader:not(.is-dismissed)) {
     font-size: 13px;
   }
 
+  .card-prices--multiple {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .card-prices--multiple .price-option {
+    gap: 3px;
+  }
+
+  .card-prices--multiple .price-unit {
+    font-size: 8px;
+  }
+
   .card-prices--sized {
     gap: 3px;
   }
