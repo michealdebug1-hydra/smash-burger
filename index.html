@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="uz-Cyrl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Smash Burger менюси — пиццалар, лавашлар, бургерлар, суши ва ширинликлар нархлари билан."
+    />
+    <meta name="theme-color" content="#111111" />
+    <style>
+      html,
+      body {
+        min-width: 320px;
+        min-height: 100%;
+        margin: 0;
+        background: #10100f;
+      }
+
+      .page-shell {
+        visibility: hidden;
+      }
+
+      .fresh-loader {
+        position: fixed;
+        z-index: 1000;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        background: #10100f;
+      }
+
+      .fresh-loader__scene,
+      .fresh-loader__video-wrap {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .fresh-loader__poster,
+      .fresh-loader__poster img,
+      .fresh-loader__video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .fresh-loader__poster img,
+      .fresh-loader__video {
+        display: block;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .fresh-loader__video {
+        opacity: 0;
+      }
+
+      .fresh-loader__video.is-playing {
+        opacity: 1;
+      }
+    </style>
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@600&family=Playfair+Display:ital,wght@1,600&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@600&family=Playfair+Display:ital,wght@1,600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:site_name" content="Smash Burger" />
+    <meta property="og:title" content="Smash Burger — Меню" />
+    <meta
+      property="og:description"
+      content="Пиццалар, лавашлар, бургерлар, суши ва ширинликлар. Нархлар ва етказиб бериш."
+    />
+    <meta property="og:image" content="/images/og-cover.webp" />
+    <meta property="og:locale" content="uz_UZ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Smash Burger — Меню" />
+    <meta
+      name="twitter:description"
+      content="Пиццалар, лавашлар, бургерлар, суши ва ширинликлар. Нархлар ва етказиб бериш."
+    />
+    <meta name="twitter:image" content="/images/og-cover.webp" />
+    <title>Smash Burger — Меню</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Smash Burger",
+        "image": "/images/smash-burger-logo.webp",
+        "servesCuisine": ["Burgers", "Pizza", "Sushi", "Fast food"],
+        "priceRange": "$$",
+        "telephone": "+998930940777",
+        "sameAs": ["https://instagram.com/smash1burger"]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="fresh-loader" id="fresh-loader" role="status" aria-label="Smash Burger">
+      <div class="fresh-loader__scene">
+        <div class="fresh-loader__video-wrap" aria-hidden="true">
+          <picture class="fresh-loader__poster">
+            <source
+              media="(min-width: 1024px) and (pointer: fine)"
+              srcset="/images/loading-desktop-poster.webp"
+            />
+            <img
+              src="/images/loading-mobile-poster.webp"
+              alt=""
+              width="720"
+              height="1280"
+              draggable="false"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <video
+            class="fresh-loader__video"
+            muted
+            autoplay
+            loop
+            playsinline
+            preload="metadata"
+            disablepictureinpicture
+          ></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top">
+          <img
+            class="brand-logo"
+            src="/images/smash-burger-logo.webp"
+            alt="Smash Burger"
+            width="96"
+            height="96"
+            draggable="false"
+          />
+          <span class="brand-word" aria-hidden="true">SMASH BURGER</span>
+        </a>
+        <nav class="language-switch" aria-label="Тилни танланг">
+          <button
+            class="language-button"
+            type="button"
+            data-language="uz"
+            aria-pressed="false"
+            lang="uz-Latn"
+          >
+            UZ
+          </button>
+          <button
+            class="language-button is-active"
+            type="button"
+            data-language="uz-Cyrl"
+            aria-pressed="true"
+            lang="uz-Cyrl"
+          >
+            ЎЗ
+          </button>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-label="Smash Burger">
+          <div class="hero-video-panel" id="hero-video-panel" hidden>
+            <video
+              class="hero-video"
+              id="hero-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              disablepictureinpicture
+            ></video>
+          </div>
+        </section>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>Smash Burger <b>✳</b> Smash Burger <b>✳</b> Smash Burger <b>✳</b> Smash Burger <b>✳</b> Smash Burger <b>✳</b></span>
+            <span>Smash Burger <b>✳</b> Smash Burger <b>✳</b> Smash Burger <b>✳</b> Smash Burger <b>✳</b> Smash Burger <b>✳</b></span>
+          </div>
+        </div>
+
+        <section class="menu-section" id="menu">
+          <div class="category-bar" role="group" aria-label="Меню тоифалари">
+            <div class="category-inner">
+              <div
+                class="category-list"
+                id="category-list"
+                role="group"
+                aria-label="Kategoriyani tanlang"
+              ></div>
+              <span class="menu-count" id="menu-count"></span>
+              <button
+                class="search-toggle"
+                id="search-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="search-panel"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.9" />
+                  <path
+                    d="m16 16 4.2 4.2"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span id="search-button-label">Qidirish</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="search-panel" id="search-panel" hidden>
+            <label class="visually-hidden" for="menu-search" id="search-label"
+              >Taomlarni qidirish</label
+            >
+            <svg class="search-panel-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7" />
+              <path
+                d="m16 16 4.2 4.2"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input id="menu-search" type="search" autocomplete="off" />
+            <button
+              class="search-clear"
+              id="search-clear"
+              type="button"
+              aria-label="Qidiruvni tozalash"
+              hidden
+            >
+              ×
+            </button>
+          </div>
+
+          <div class="menu-grid" id="menu-grid"></div>
+          <p class="empty-state" id="menu-empty" hidden></p>
+          <p class="visually-hidden" id="results-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="contact-strip" id="contact-strip" aria-label="Aloqa ma’lumotlari">
+          <div class="contact-inner">
+            <div class="contact-brand">
+              <img
+                class="contact-logo"
+                src="/images/smash-burger-logo.webp"
+                alt=""
+                width="96"
+                height="96"
+                draggable="false"
+                loading="lazy"
+              />
+              <span id="contact-thanks">Yana ko‘rishguncha.</span>
+            </div>
+            <a
+              class="contact-link"
+              href="https://instagram.com/smash1burger"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="contact-label">INSTAGRAM</span>
+              <span class="contact-value">@smash1burger <span aria-hidden="true">↗</span></span>
+            </a>
+            <div class="contact-link contact-phone">
+              <span class="contact-label" id="delivery-label">YETKAZIB BERISH</span>
+              <a href="tel:+998930940777">(93) 094-07-77</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span class="footer-brand">SMASH BURGER</span>
+        <span id="footer-greeting">Yaxshi ishtaha <span class="footer-mark" aria-hidden="true">✳</span></span>
+        <a href="#top" id="back-to-top">YUQORIGA ↑</a>
+      </footer>
+    </div>
+
+    <noscript>
+      <p class="noscript-message">Menyuni ko‘rish uchun JavaScript yoqilgan bo‘lishi kerak.</p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
